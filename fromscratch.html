@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Baking Hobby</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400&amp;display=swap">
+    <link rel="stylesheet" href="css/fromscratch.css">
+    <script src="js/cake-pricing.js" defer></script>
+    <script type="module" src="https://public.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js"></script>
+</head>
+<body id="top">
+    <div class="sticky-header">
+        <header class="site-header">
+            <span>Sadies Cakes</span>
+            <nav class="header-links" aria-label="Page links">
+                <a class="header-link" href="webapp.html">Cake Game</a>
+                <a class="header-link" href="index.html">View Resume</a>
+            </nav>
+        </header>
+    </div>
+    <div class="cake-intro">
+        <span class="cake-mark" aria-hidden="true"></span>
+        <h1 class="page-title">Custom Cakes</h1>
+        <p class="page-subtitle">Baked with love for life's most special moments</p>
+    </div>
+ 
+    <section class="cake-order" aria-labelledby="order-title">
+        <figure class="cake-gallery" aria-label="Cake gallery">
+            <div class="gallery-photos" id="gallery-photos">
+                <img src="assets/img/cakemakenna.jpeg" alt="Makenna's decorated wedding cake">
+                <img src="assets/img/brooke.jpeg" alt="Brooke cake photo" loading="lazy">
+                <img src="assets/img/makale.JPG" alt="Makale cake photo" loading="lazy">
+                <img src="assets/img/woods.jpeg" alt="Woods cake photo" loading="lazy">
+                <img src="assets/img/pews.JPG" alt="Pews cake photo" loading="lazy">
+            </div>
+            <div class="gallery-controls" hidden>
+                <button type="button" id="gallery-previous" aria-controls="gallery-photos">Previous</button>
+                <span id="gallery-status" role="status"></span>
+                <button type="button" id="gallery-next" aria-controls="gallery-photos">Next</button>
+            </div>
+        </figure>
+        <div>
+            <h2 class="post-title" id="order-title">How to Order</h2>
+            <ol>
+                <li>Select your Wedding Date</li>
+                <li>Pick a Cake Size
+                    <small>1, 2, or 3 tiers</small>
+                </li>
+                <li>Choose your flavor
+                    <ul>
+                        <li>Vanilla</li>
+                        <li>Chocolate</li>
+                        <li>Raspberry</li>
+                        <li>Lemon Poppyseed</li>
+                        <li>Oreo</li>
+                        <li>Biscoff</li>
+                    </ul>
+                </li>
+                <li>Insert Inspo Picture for Decoration</li>
+                <li>Input Contact Information</li>
+            </ol>
+        </div>
+    </section>
+    <section class="recipe-video" aria-labelledby="recipe-title">
+        <h2 id="recipe-title">My favorite buttercream recipe</h2>
+        <iframe
+            src="https://www.youtube.com/embed/gMLzFrbm5Yw"
+            title="My favorite buttercream recipe"
+            style="width: 100%; max-width: 720px; aspect-ratio: 16 / 9; border: 0; border-radius: 0.75rem;"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+        </iframe>
+    </section>
+    <section class="pricing-guide" aria-labelledby="pricing-title">
+        <h2 id="pricing-title">Cake Pricing Guide</h2>
+        <tableau-viz
+            class="pricing-viz"
+            aria-label="Interactive cake pricing chart"
+            src="https://public.tableau.com/views/TableauInteractiveChartforWebsite/Sheet1"
+            width="100%"
+            height="360px"
+            hide-tabs>
+        </tableau-viz>
+        <p><a href="https://public.tableau.com/views/TableauInteractiveChartforWebsite/Sheet1">Open the chart in Tableau Public</a></p>
+        <p>Example prices in USD. Choose your options to compare cake sizes.</p>
+        <div class="pricing-options">
+            <label>Flavor <select id="cake-flavor"></select></label>
+            <label>Season <select id="cake-season"></select></label>
+            <label>Decorations <select id="cake-decoration"></select></label>
+        </div>
+        <table class="pricing-table">
+            <caption>Estimated prices by cake size</caption>
+            <thead>
+                <tr>
+                    <th scope="col">Size</th>
+                    <th scope="col">Estimated price</th>
+                    <th scope="col">Increase from previous size</th>
+                </tr>
+            </thead>
+            <tbody id="cake-prices"></tbody>
+        </table>
+        <p id="pricing-status" class="pricing-status" role="status"></p>
+        <noscript>Enable JavaScript to compare example cake prices.</noscript>
+    </section>
+    <footer class="site-footer">
+        <a href="#top">Back to top</a>
+    </footer>
+    <script>
+        const galleryPhotos = [...document.querySelectorAll('#gallery-photos img')];
+        const galleryStatus = document.querySelector('#gallery-status');
+        let galleryIndex = 0;
+
+        function showGalleryPhoto(index) {
+            galleryIndex = (index + galleryPhotos.length) % galleryPhotos.length;
+            galleryPhotos.forEach((photo, position) => {
+                photo.hidden = position !== galleryIndex;
+            });
+            galleryStatus.textContent = (galleryIndex + 1) + ' of ' + galleryPhotos.length;
+        }
+
+        document.querySelector('#gallery-previous').addEventListener('click', () => showGalleryPhoto(galleryIndex - 1));
+        document.querySelector('#gallery-next').addEventListener('click', () => showGalleryPhoto(galleryIndex + 1));
+        showGalleryPhoto(0);
+        document.querySelector('.gallery-controls').hidden = false;
+    </script>
+</body>
+</html>
