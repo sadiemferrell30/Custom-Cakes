@@ -1,0 +1,347 @@
+:root {
+    --cream: #faf6ee;
+    --ivory: #fffaf2;
+    --blush: #e8d7cf;
+    --rose: #884e4a;
+    --line: #d1bfb0;
+    --brown: #62483f;
+    --heading-font: Georgia, "Times New Roman", serif;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--cream);
+    color: var(--brown);
+    font-family: "Aero Sans", "AeroSans", system-ui, sans-serif;
+    line-height: 1.55;
+}
+
+a {
+    color: var(--rose);
+    text-underline-offset: 0.2em;
+}
+
+h1,
+h2 {
+    font-family: var(--heading-font);
+    font-weight: 400;
+}
+
+.sticky-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.site-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 1rem max(1.25rem, calc((100% - 60rem) / 2));
+    background-color: var(--cream);
+    border-bottom: 1px solid var(--line);
+    font-family: var(--heading-font);
+    font-size: clamp(0.95rem, 3vw, 1.3rem);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.header-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-inline-start: auto;
+}
+
+.header-link {
+    flex-shrink: 0;
+    padding: 0.5rem 0.85rem;
+    border-radius: 0.2rem;
+    background-color: var(--brown);
+    color: white;
+    font-family: system-ui, sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+}
+
+.header-link:hover,
+.header-link:focus-visible {
+    text-decoration: underline;
+}
+
+.cake-intro {
+    padding: clamp(2rem, 6vw, 4.5rem) 1.25rem;
+    border-bottom: 1px solid var(--line);
+    background-color: var(--blush);
+    text-align: center;
+}
+
+.page-title {
+    color: var(--brown);
+    font-family: "Cormorant Garamond", var(--heading-font);
+    font-size: clamp(3rem, 8.5vw, 6.25rem);
+    font-style: italic;
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+    margin: 0 0 0.75rem;
+}
+
+.cake-mark {
+    position: relative;
+    display: block;
+    width: 4.5rem;
+    height: 3.75rem;
+    margin: 0 auto 0.75rem;
+    color: var(--brown);
+    background:
+        radial-gradient(circle closest-side, var(--rose) 97%, transparent) center top / 0.6rem 0.6rem no-repeat,
+        linear-gradient(currentColor, currentColor) center 2.9rem / 100% 1px no-repeat,
+        linear-gradient(currentColor, currentColor) center 2.9rem / 1px 0.7rem no-repeat,
+        linear-gradient(currentColor, currentColor) center 3.55rem / 1.75rem 1px no-repeat;
+}
+
+.cake-mark::before,
+.cake-mark::after {
+    content: "";
+    position: absolute;
+    box-sizing: border-box;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 1px solid currentColor;
+    border-radius: 0.45rem 0.45rem 0.2rem 0.2rem;
+    background: linear-gradient(var(--ivory) 45%, #dcb2ad 45%);
+}
+
+.cake-mark::before {
+    top: 0.55rem;
+    width: 2.35rem;
+    height: 1.05rem;
+}
+
+.cake-mark::after {
+    top: 1.55rem;
+    width: 3.7rem;
+    height: 1.4rem;
+}
+
+.page-subtitle {
+    margin: 0;
+    font-size: clamp(1rem, 2vw, 1.25rem);
+}
+
+.cake-order {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: center;
+    max-width: 60rem;
+    margin: clamp(2rem, 5vw, 3.5rem) auto;
+    width: calc(100% - 2.5rem);
+    overflow: hidden;
+    box-sizing: border-box;
+    border: 1px solid var(--line);
+    border-radius: 0.25rem;
+    background-color: var(--ivory);
+}
+
+.cake-order > div {
+    padding: clamp(1.5rem, 5vw, 3.25rem);
+}
+
+.cake-order .post-title {
+    margin: 0 0 0.75rem;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.cake-order ol {
+    margin: 0;
+    padding-inline-start: 1.5rem;
+}
+
+.cake-order ol > li {
+    padding: 0.6rem 0 0.6rem 0.35rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.cake-order ol > li:last-child {
+    border-bottom: 0;
+}
+
+.cake-order li > small {
+    display: block;
+}
+
+.cake-order ol ul {
+    margin-top: 0.25rem;
+    padding-inline-start: 1.5rem;
+    list-style-type: disc;
+}
+
+.cake-order li::marker {
+    color: var(--rose);
+    font-weight: 700;
+}
+
+.recipe-video {
+    box-sizing: border-box;
+    width: calc(100% - 2.5rem);
+    max-width: 60rem;
+    margin: 0 auto 3.5rem;
+    padding: clamp(1.5rem, 5vw, 3rem);
+    border: 1px solid var(--line);
+    border-radius: 0.25rem;
+    background-color: var(--ivory);
+    text-align: center;
+}
+
+.recipe-video h2 {
+    margin: 0 0 1rem;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.cake-gallery {
+    margin: 0;
+    padding: 1rem;
+}
+
+.gallery-photos img {
+    width: 100%;
+    height: clamp(14rem, 60vw, 32rem);
+    object-fit: contain;
+    border-radius: 0.25rem;
+    background-color: var(--cream);
+}
+
+.gallery-controls:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+}
+
+.gallery-controls button {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--brown);
+    border-radius: 0.25rem;
+    background-color: var(--brown);
+    color: white;
+    font: inherit;
+    cursor: pointer;
+}
+
+.gallery-controls button:hover {
+    background-color: var(--rose);
+}
+
+.recipe-link {
+    display: inline-block;
+    padding: 0.75rem 1.25rem;
+    border-radius: 0.5rem;
+    background-color: var(--rose);
+    color: white;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.recipe-link:hover {
+    background-color: var(--brown);
+}
+
+.recipe-link:focus-visible {
+    outline: 2px solid var(--brown);
+    outline-offset: 3px;
+}
+
+.pricing-guide {
+    box-sizing: border-box;
+    width: calc(100% - 2.5rem);
+    max-width: 60rem;
+    margin: 0 auto 3.5rem;
+    padding: clamp(1.25rem, 5vw, 3rem);
+    border: 1px solid var(--line);
+    border-radius: 0.25rem;
+    background-color: var(--ivory);
+}
+
+.pricing-guide h2 {
+    margin: 0;
+}
+
+.pricing-viz {
+    display: block;
+    width: 100%;
+    margin-top: 1rem;
+}
+
+.pricing-options {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-block: 1.25rem;
+}
+
+.pricing-options label {
+    display: grid;
+    gap: 0.25rem;
+    font-weight: 600;
+}
+
+.pricing-options select {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid #a67d70;
+    border-radius: 0.25rem;
+    background-color: var(--cream);
+    color: inherit;
+    font: inherit;
+}
+
+.pricing-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+}
+
+.pricing-table caption {
+    padding-block-end: 0.5rem;
+    text-align: left;
+}
+
+.pricing-table th,
+.pricing-table td {
+    padding: 0.65rem 0.5rem;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+}
+
+.pricing-table thead {
+    background-color: var(--blush);
+}
+
+.pricing-status {
+    margin-bottom: 0;
+}
+
+.site-footer {
+    padding: 0 1.25rem 2rem;
+    text-align: center;
+}
+
+.site-footer a {
+    color: var(--rose);
+    font-weight: 600;
+    text-underline-offset: 0.2em;
+}
+
+@media (max-width: 600px) {
+    .cake-order,
+    .pricing-options {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
